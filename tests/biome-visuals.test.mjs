@@ -116,6 +116,11 @@ test("generated resource deposits never overlap farm plot footprints", () => {
   }
 });
 
+test("terrain vertex heights are applied on the vertical axis before plane rotation", () => {
+  assert.match(main, /positions\.setZ\(index,terrainHeightMap\.get\(cellKey\(\{x,z\}\)\)\?\?0\)/);
+  assert.doesNotMatch(main, /positions\.setY\(index,terrainHeightMap/);
+});
+
 test("runtime terrain uses faceted low-poly normals", () => {
   assert.match(main, /geometry\.toNonIndexed\(\)/);
   assert.match(main, /facetedGeometry\.computeVertexNormals\(\)/);
