@@ -332,7 +332,20 @@ export function generateWorldMap(seed = 1, biomeId = STARTER_BIOME, options = {}
       const hillNoise = rng() * 2 - 1;
       const ridgeNoise = (Math.sin((x + hashSeed(seed) % 17) * .21) + Math.cos((z - hashSeed(seed) % 13) * .17)) * .5;
       let height = 0;
-      if (biomeId === "mountain") {
+      if (biomeId === "meadow") {
+        // Rolling grassy hills rise outside the shared starter-field and base clearings.
+        // Broad frequencies keep adjacent tile steps gentle for the robot pathfinder.
+        const meadowDistance = Math.min(Math.hypot(x, z), distance);
+        const hillBlend = Math.min(1, Math.max(0, (meadowDistance - 8.5) / 4.5));
+        const broadHills = 1.28
+          + Math.sin(x * .24 + z * .13) * .68
+          + Math.cos(z * .29 - x * .11) * .46
+          + Math.sin(x * .15 - z * .22) * .34;
+        const distantRidge = Math.exp(-Math.pow((z + 13.5) / 5.2, 2)) * (0.55 + Math.cos(x * .28) * .22);
+        height = Math.max(0, broadHills * hillBlend + distantRidge * hillBlend);
+        height = Math.round(height * 20) / 20;
+      }
+      else if (biomeId === "mountain") {
         // A broad U-shaped valley stays open around the farm while two long,
         // softly sloped ridges rise on either side. A higher back wall frames the river.
         const valleyAxis = Math.sin(z * .16) * 1.1;
