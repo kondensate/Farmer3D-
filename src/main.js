@@ -170,8 +170,13 @@ function rebuildWorldTerrain(map){
   const x=-half+column,z=-half+row,index=row*rowLength+column;
   positions.setY(index,terrainHeightMap.get(cellKey({x,z}))??0);
  }
- geometry.rotateX(-Math.PI/2);geometry.computeVertexNormals();
- terrainMesh=new THREE.Mesh(geometry,biomeTerrainMaterials[map.biome]||biomeTerrainMaterials.meadow);
+ geometry.rotateX(-Math.PI/2);
+ // Duplicate triangle vertices before normal generation so terrain catches
+ // sunlight as distinct low-poly facets instead of a uniformly smooth sheet.
+ const facetedGeometry=geometry.toNonIndexed();
+ geometry.dispose();
+ facetedGeometry.computeVertexNormals();
+ terrainMesh=new THREE.Mesh(facetedGeometry,biomeTerrainMaterials[map.biome]||biomeTerrainMaterials.meadow);
  terrainMesh.receiveShadow=true;scene.add(terrainMesh);
  grid.visible=map.biome==='meadow';grid.position.y=.025;
 }
