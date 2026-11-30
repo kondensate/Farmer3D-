@@ -129,8 +129,8 @@ function updateWeatherVisuals(dt){
  const sway=weather==='wind'||weather==='blizzard'?.12:weather==='rain'||weather==='heavy-rain'?.045:0;
  for(const object of startingWorldGroup.children)if(object.userData?.windSway)object.rotation.z=(object.userData.baseRotationZ||0)+Math.sin(robotAnimTime*2.2+object.position.x)*sway;
  if(activeBiomeEnvironment)biomeVisualKit.updateEnvironment(activeBiomeEnvironment,robotAnimTime,sway);
- scene.fog.near=weather==='fog'?5:weather==='heavy-rain'||weather==='blizzard'?10:22;
- scene.fog.far=weather==='fog'?28:weather==='heavy-rain'||weather==='blizzard'?36:48;
+ scene.fog.near=weather==='fog'?12:weather==='heavy-rain'||weather==='blizzard'?16:26;
+ scene.fog.far=weather==='fog'?52:weather==='heavy-rain'||weather==='blizzard'?64:92;
 }
 function terrainHeightAtWorld(x,z){
  const cell={x:Math.round(x/MAP_TILE_SIZE),z:Math.round(z/MAP_TILE_SIZE)};
