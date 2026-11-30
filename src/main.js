@@ -168,7 +168,7 @@ function rebuildWorldTerrain(map){
  const positions=geometry.attributes.position,rowLength=map.size+1,half=Math.floor(map.size/2);
  for(let row=0;row<=map.size;row++)for(let column=0;column<=map.size;column++){
   const x=-half+column,z=-half+row,index=row*rowLength+column;
-  positions.setY(index,terrainHeightMap.get(cellKey({x,z}))??0);
+  positions.setZ(index,terrainHeightMap.get(cellKey({x,z}))??0);
  }
  geometry.rotateX(-Math.PI/2);
  // Duplicate triangle vertices before normal generation so terrain catches
