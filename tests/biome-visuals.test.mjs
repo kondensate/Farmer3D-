@@ -19,6 +19,11 @@ const palettes = [
   ["swamp", "swamp"]
 ];
 
+test("weather fog settings keep normal world visibility wide and weather haze moderate", () => {
+  assert.match(main, /scene\.fog\.far=weather===\'fog\'\?52:weather===\'heavy-rain\'\|\|weather===\'blizzard\'\?64:92/);
+  assert.match(main, /scene\.fog\.near=weather===\'fog\'\?12:weather===\'heavy-rain\'\|\|weather===\'blizzard\'\?16:26/);
+});
+
 test("all eight biome palette specifications are present and have usable material data", () => {
   for (const [folder, id] of palettes) {
     const path = new URL(`../assets/biomes/${folder}/palette.json`, import.meta.url);
