@@ -116,6 +116,27 @@ test("generated resource deposits never overlap farm plot footprints", () => {
   }
 });
 
+test("starter meadow has rolling hills outside the flat farm clearings with traversable slopes", () => {
+  const map = generateWorldMap("meadow-rolling-hills", "meadow");
+  const heights = new Map(map.heightMap.map(point => [`${point.x}:${point.z}`, point.height]));
+  const values = [...heights.values()];
+  assert.ok(Math.max(...values) >= 1.5, "meadow hills should be visually noticeable");
+  assert.ok(new Set(values).size >= 20, "meadow terrain should have varied elevations");
+  for (const point of map.heightMap) {
+    if (Math.hypot(point.x, point.z) < 8.5 || Math.hypot(point.x, point.z - 7) < 8.5) {
+      assert.equal(point.height, 0, "farm and base clearings must remain flat");
+    }
+  }
+  let maxStep = 0;
+  for (const point of map.heightMap) {
+    for (const [dx, dz] of [[1, 0], [0, 1]]) {
+      const next = heights.get(`${point.x + dx}:${point.z + dz}`);
+      if (next !== undefined) maxStep = Math.max(maxStep, Math.abs(point.height - next));
+    }
+  }
+  assert.ok(maxStep <= 0.75, `maximum meadow elevation change ${maxStep} exceeds safe robot slope`);
+});
+
 test("mountain maps contain a real valley-and-ridge height profile", () => {
   const map = generateWorldMap("mountain-reference-profile", "mountain");
   const heights = map.heightMap.map(point => point.height);
