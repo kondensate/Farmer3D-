@@ -116,6 +116,11 @@ test("generated resource deposits never overlap farm plot footprints", () => {
   }
 });
 
+test("runtime terrain uses faceted low-poly normals", () => {
+  assert.match(main, /geometry\.toNonIndexed\(\)/);
+  assert.match(main, /facetedGeometry\.computeVertexNormals\(\)/);
+});
+
 test("starter meadow has rolling hills outside the flat farm clearings with traversable slopes", () => {
   const map = generateWorldMap("meadow-rolling-hills", "meadow");
   const heights = new Map(map.heightMap.map(point => [`${point.x}:${point.z}`, point.height]));
