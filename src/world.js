@@ -342,7 +342,9 @@ export function generateWorldMap(seed = 1, biomeId = STARTER_BIOME, options = {}
           + Math.cos(z * .29 - x * .11) * .46
           + Math.sin(x * .15 - z * .22) * .34;
         const distantRidge = Math.exp(-Math.pow((z + 13.5) / 5.2, 2)) * (0.55 + Math.cos(x * .28) * .22);
-        height = Math.max(0, broadHills * hillBlend + distantRidge * hillBlend);
+        // Increase the relief enough to read clearly from the default camera.
+        // The slope limiter below still smooths transitions to keep routes walkable.
+        height = Math.max(0, broadHills * 1.72 * hillBlend + distantRidge * 2.1 * hillBlend);
         height = Math.round(height * 20) / 20;
       }
       else if (biomeId === "mountain") {
